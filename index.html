@@ -42,6 +42,13 @@ details{background:var(--card);border:1px solid var(--line);border-radius:16px;p
 #ban{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;padding:16px;background:var(--red);color:#fff;font-weight:700;text-align:center;z-index:9}
 #ban[hidden]{display:none}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+nav{overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}
+nav button{flex:0 0 auto;min-width:76px;font-size:.82rem}
+#tf-search{margin:10px 0}
+.tf-choice{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.tf-choice:last-child{border:0}
+.tf-choice input{width:auto;margin-top:5px}
 </style>
 </head>
 <body>
@@ -54,6 +61,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <button data-t="plan" onclick="tab=this.dataset.t;render()">Plan</button>
 <button data-t="recipes" onclick="tab=this.dataset.t;render()">Recipes</button>
 <button data-t="prayer" onclick="tab=this.dataset.t;render()">Prayer</button>
+<button data-t="run" onclick="tab=this.dataset.t;render()">Run</button>
+<button data-t="challenges" onclick="tab=this.dataset.t;render()">Challenges</button>
+<button data-t="settings" onclick="tab=this.dataset.t;render()">Settings</button>
 </nav>
 <script>
 const $=s=>document.querySelector(s);
@@ -241,5 +251,70 @@ render();
 inst();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
+
+<script>
+/* TunisFit v2 foundation: accessible language, safer food guidance and new activity areas. */
+(function(){
+ const dict={
+ en:{Today:"Today",Plan:"Meal ideas",Recipes:"Recipes",Prayer:"Prayer",Run:"Running",Challenges:"Challenges",Settings:"Settings",Language:"Language",Theme:"Theme",System:"System",Light:"Light",Dark:"Dark",Search:"Search recipes",Breakfast:"Breakfast",Lunch:"Lunch",Dinner:"Dinner",Snack:"Snack",Ingredients:"Ingredients",Steps:"Steps",Save:"Save",Done:"Done",Start:"Start",Beginner:"Beginner",Steady:"Steady",Walk:"Walk",Jog:"Jog",RunWalk:"Run / walk",Weekly:"Weekly movement ideas",Balanced:"Balanced meal ideas",BalancedDesc:"Choose meals that give you energy and variety. Eat regularly, drink water, and adjust portions to your hunger and activity.",NoCalorie:"TunisFit does not set calorie limits or weight-loss targets. For personal nutrition advice, speak with a qualified health professional.",NoResults:"No recipes found.",PrayerNote:"Prayer alarms depend on your device and may only work while the app is open. Check your local mosque timetable.",ChallengeNote:"Choose a challenge that feels comfortable. Rest days are part of progress.",RunNote:"Start gently, use a comfortable pace, and stop if you feel unwell. You do not need to compete with anyone.",Choose:"Choose a plan",WalkPlan:"Brisk walk",WalkDesc:"A comfortable walk with a few faster sections if you want.",StarterPlan:"Walk and easy jog",StarterDesc:"Alternate short easy jogs with walking breaks.",EasyRun:"Easy continuous run",EasyDesc:"A relaxed run at a pace where you can still talk.",Completed:"Completed",Reset:"Reset progress",Movement:"Movement",Hydration:"Drink water regularly",Sleep:"Keep a regular sleep routine",Recovery:"Include rest and recovery",PrayerCity:"City"},
+ fr:{Today:"Aujourd’hui",Plan:"Idées de repas",Recipes:"Recettes",Prayer:"Prière",Run:"Course",Challenges:"Défis",Settings:"Paramètres",Language:"Langue",Theme:"Thème",System:"Système",Light:"Clair",Dark:"Sombre",Search:"Rechercher des recettes",Breakfast:"Petit-déjeuner",Lunch:"Déjeuner",Dinner:"Dîner",Snack:"Collation",Ingredients:"Ingrédients",Steps:"Étapes",Save:"Enregistrer",Done:"Terminé",Start:"Commencer",Beginner:"Débutant",Steady:"Régulier",Walk:"Marche",Jog:"Footing léger",RunWalk:"Marche / course",Weekly:"Idées d’activité pour la semaine",Balanced:"Idées de repas équilibrés",BalancedDesc:"Choisis des repas variés qui te donnent de l’énergie. Mange régulièrement, bois de l’eau et adapte les portions à ta faim et à ton activité.",NoCalorie:"TunisFit ne fixe pas de limites caloriques ni d’objectifs de perte de poids. Pour des conseils nutritionnels personnels, parle à un professionnel qualifié.",NoResults:"Aucune recette trouvée.",PrayerNote:"Les alarmes de prière dépendent de ton appareil et peuvent fonctionner uniquement lorsque l’application est ouverte. Vérifie les horaires de ta mosquée.",ChallengeNote:"Choisis un défi confortable. Les jours de repos font aussi partie des progrès.",RunNote:"Commence doucement, garde une allure confortable et arrête-toi si tu ne te sens pas bien. Pas besoin de te comparer aux autres.",Choose:"Choisis un programme",WalkPlan:"Marche active",WalkDesc:"Une marche confortable avec quelques passages plus rapides si tu le souhaites.",StarterPlan:"Marche et footing léger",StarterDesc:"Alterne de courtes périodes de footing facile et des pauses en marchant.",EasyRun:"Course facile en continu",EasyDesc:"Une course détendue à une allure qui te permet encore de parler.",Completed:"Terminé",Reset:"Réinitialiser la progression",Movement:"Activité",Hydration:"Bois de l’eau régulièrement",Sleep:"Garde un rythme de sommeil régulier",Recovery:"Prévois du repos et de la récupération",PrayerCity:"Ville"},
+ ar:{Today:"اليوم",Plan:"أفكار الوجبات",Recipes:"الوصفات",Prayer:"الصلاة",Run:"الجري",Challenges:"التحديات",Settings:"الإعدادات",Language:"اللغة",Theme:"المظهر",System:"حسب الجهاز",Light:"فاتح",Dark:"داكن",Search:"ابحث عن وصفة",Breakfast:"الفطور",Lunch:"الغداء",Dinner:"العشاء",Snack:"وجبة خفيفة",Ingredients:"المكونات",Steps:"الخطوات",Save:"حفظ",Done:"مكتمل",Start:"ابدأ",Beginner:"مبتدئ",Steady:"منتظم",Walk:"المشي",Jog:"هرولة خفيفة",RunWalk:"مشي / جري",Weekly:"أفكار للنشاط خلال الأسبوع",Balanced:"أفكار لوجبات متوازنة",BalancedDesc:"اختر وجبات متنوعة تمنحك الطاقة. تناول الطعام بانتظام واشرب الماء واجعل الكميات مناسبة لشعورك بالجوع ونشاطك.",NoCalorie:"لا يحدد TunisFit قيوداً للسعرات الحرارية أو أهدافاً لإنقاص الوزن. للحصول على نصائح غذائية شخصية، تحدث إلى مختص مؤهل.",NoResults:"لم يتم العثور على وصفات.",PrayerNote:"تعتمد تنبيهات الصلاة على جهازك وقد تعمل فقط عندما يكون التطبيق مفتوحاً. تحقق من مواقيت المسجد المحلي.",ChallengeNote:"اختر تحدياً مناسباً ومريحاً. أيام الراحة جزء من التقدم أيضاً.",RunNote:"ابدأ بهدوء واختر سرعة مريحة وتوقف إذا شعرت بالتعب أو عدم الارتياح. لا حاجة لمقارنة نفسك بالآخرين.",Choose:"اختر خطة",WalkPlan:"مشي نشيط",WalkDesc:"مشي مريح مع فترات أسرع قليلاً إذا رغبت.",StarterPlan:"مشي وهرولة خفيفة",StarterDesc:"بدّل بين فترات قصيرة من الهرولة السهلة والاستراحة بالمشي.",EasyRun:"جري متواصل خفيف",EasyDesc:"جري مريح بسرعة تسمح لك بالتحدث أثناءه.",Completed:"مكتمل",Reset:"إعادة ضبط التقدم",Movement:"النشاط",Hydration:"اشرب الماء بانتظام",Sleep:"حافظ على مواعيد نوم منتظمة",Recovery:"خصص وقتاً للراحة والتعافي",PrayerCity:"المدينة"}
+ };
+ const tr=k=>(dict[S.lang||"en"]||dict.en)[k]||k;
+ window.TFtranslate=tr;
+ function prefs(){
+  const l=S.lang||"en";
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==="ar"?"rtl":"ltr";
+  if(S.theme==="light"||S.theme==="dark")document.documentElement.dataset.theme=S.theme;
+  else document.documentElement.removeAttribute("data-theme");
+ }
+ const meal=(r)=>`<details><summary><b>${r[0]}</b><div class="mute">${tr(r[1])}</div></summary><h3>${tr("Ingredients")}</h3><ul>${r[6].map(x=>`<li>${x}</li>`).join("")}</ul><h3>${tr("Steps")}</h3><ol>${r[7].map(x=>`<li>${x}</li>`).join("")}</ol></details>`;
+ V.today=function(){
+  const done=S.log[day()],st=streak();let wk="";
+  for(let i=6;i>=0;i--)wk+=`<i class="${S.log[day(-i)]?"d":""}"></i>`;
+  return `<div class="card"><div class="row"><span class="mute">${tr("Movement")}</span><b>${st} day streak</b></div><div class="week">${wk}</div></div>
+  <div class="card"><p>${done?"Workout logged today. Well done!":"Choose a comfortable activity for today."}</p>${done?"":`<div class="mac" style="grid-template-columns:repeat(2,1fr)">${["Walk","Run","Gym","Other"].map(x=>`<button class="btn" style="margin:0" onclick="logw('${x}')">${tr(x)}</button>`).join("")}</div>`}</div>
+  <div class="card"><b>${tr("Balanced")}</b><p class="mute">${tr("Hydration")}</p><p class="mute">${tr("Sleep")}</p><p class="mute">${tr("Recovery")}</p></div>`;
+ };
+ V.plan=function(){
+  const b=recipes.filter(isB),m=recipes.filter(isM),s=recipes.filter(isS);
+  const ix=(S.pn||1);
+  const picks=[b[ix%b.length],m[(ix*3)%m.length],m[(ix*5+2)%m.length],s[(ix*7)%s.length]];
+  return `<div class="card"><b>${tr("Balanced")}</b><p>${tr("BalancedDesc")}</p><p class="mute">${tr("NoCalorie")}</p><button class="btn" onclick="S.pn=(S.pn||1)+1;save();render()">${tr("Choose")} · ↻</button></div>`+picks.map(meal).join("");
+ };
+ V.recipes=function(){
+  const q=(S.recipeQuery||"").toLowerCase();
+  const list=recipes.filter(r=>(r[0]+" "+r[1]+" "+r[6].join(" ")).toLowerCase().includes(q));
+  return `<input id="tf-search" placeholder="${tr("Search")}" value="${(S.recipeQuery||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" oninput="S.recipeQuery=this.value;const p=this.selectionStart;render();const n=document.getElementById('tf-search');n.focus();n.setSelectionRange(p,p)">`+(list.length?list.map(meal).join(""):`<p class="mute">${tr("NoResults")}</p>`);
+ };
+ V.run=function(){
+  const plans=[["WalkPlan","WalkDesc","20–30 min", "Walk"],["StarterPlan","StarterDesc","20 min", "RunWalk"],["EasyRun","EasyDesc","15–25 min","Jog"]];
+  return `<div class="card"><b>${tr("Choose")}</b><p class="mute">${tr("RunNote")}</p>${plans.map((p,i)=>`<div class="tf-choice"><input type="radio" name="runplan" ${(S.runPlan||0)===i?"checked":""} onchange="S.runPlan=${i};save();render()"><div><b>${tr(p[0])}</b><div class="mute">${tr(p[1])}</div><div class="mute">${p[2]} · ${tr(p[3])}</div></div></div>`).join("")}</div><div class="card"><b>${tr("Weekly")}</b><p class="mute">Mix walking, running, other activities and rest days across the week. Build up gradually.</p></div>`;
+ };
+ const challenges=[["7-day movement habit","Choose an enjoyable activity on several days this week."],["Water break reminder","Remember to drink water throughout your day."],["Sleep routine","Try keeping a regular bedtime this week."],["Explore a new route","Take a safe walk somewhere familiar with permission."]];
+ V.challenges=function(){
+  S.challengeDone=S.challengeDone||{};
+  return `<div class="card"><b>${tr("Challenges")}</b><p class="mute">${tr("ChallengeNote")}</p>${challenges.map((c,i)=>`<div class="tf-choice"><input type="checkbox" ${S.challengeDone[i]?"checked":""} onchange="S.challengeDone[${i}]=this.checked;save()"><div><b>${c[0]}</b><div class="mute">${c[1]}</div></div></div>`).join("")}<button class="btn" onclick="S.challengeDone={};save();render()">${tr("Reset")}</button></div>`;
+ };
+ V.settings=function(){
+  return `<div class="card"><label>${tr("Language")}</label><select onchange="S.lang=this.value;save();render()"><option value="en" ${(S.lang||"en")==="en"?"selected":""}>English</option><option value="fr" ${S.lang==="fr"?"selected":""}>Français</option><option value="ar" ${S.lang==="ar"?"selected":""}>العربية</option></select><label>${tr("Theme")}</label><select onchange="S.theme=this.value;save();prefs()"><option value="system" ${!S.theme||S.theme==="system"?"selected":""}>${tr("System")}</option><option value="light" ${S.theme==="light"?"selected":""}>${tr("Light")}</option><option value="dark" ${S.theme==="dark"?"selected":""}>${tr("Dark")}</option></select></div>`;
+ };
+ const oldRender=render;
+ render=function(){
+  prefs();
+  oldRender();
+  document.querySelectorAll("nav button").forEach(b=>{const k=b.dataset.t;b.textContent=tr(k==="run"?"Run":k==="challenges"?"Challenges":k==="settings"?"Settings":k==="today"?"Today":k==="plan"?"Plan":k==="recipes"?"Recipes":"Prayer")});
+  if(tab==="prayer"){
+   const note=document.querySelector("#v .mute:last-child");if(note)note.textContent=tr("PrayerNote");
+  }
+ };
+ if(!S.lang)S.lang="en";
+ prefs();
+ oldRender();
+ render();
+})();
+</script>
+
 </body>
 </html>
